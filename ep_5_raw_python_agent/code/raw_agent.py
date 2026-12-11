@@ -5,11 +5,10 @@ from rich import print
 from rich.console import Console
 from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, ToolMessage, SystemMessage
-from langchain.chat_models import init_chat_model
+from langchain_groq import ChatGroq
 
 load_dotenv(override=True)
-MODEL_NAME = "gemini-3.8-flash"
-MODEL_PROVIDER = "google_genai"
+MODEL_NAME = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 MAX_STEPS = 5
 
 console = Console()
@@ -57,7 +56,11 @@ def run_tool(name: str, args: dict) -> str:
         return f"Error running {name}: {type(exc).__name__}."
 
 # Initialize model once globally so each message responds quickly without re-connecting
-llm = init_chat_model(model=MODEL_NAME, model_provider=MODEL_PROVIDER, temperature=0.3).bind_tools(list(TOOLS.values()))
+llm = ChatGroq(
+    groq_api_key=os.getenv("GROQ_API_KEY"),
+    model_name=MODEL_NAME,
+    temperature=0.3,
+).bind_tools(list(TOOLS.values()))
 
 def run_agent(question: str, messages: list) -> str:
     messages.append(HumanMessage(content=question))

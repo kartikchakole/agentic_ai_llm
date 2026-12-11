@@ -5,6 +5,7 @@ from langchain_groq import ChatGroq
 from rich import print
 from langgraph.graph import StateGraph, START, END
 
+
 # Load environment variables
 load_dotenv(override=True)
 

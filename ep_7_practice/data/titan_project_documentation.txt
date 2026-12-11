@@ -1,0 +1,32 @@
+# PROJECT TITAN - INTERNAL COMPANY OVERVIEW & TECHNICAL SPECIFICATIONS
+
+## 1. Overview & Launch
+Project Titan is our company's next-generation AI automation engine, designed to coordinate multi-agent workflows across distributed systems.
+- Launch Date: September 15, 2026
+- Lead Engineer: Sarah Connor
+- Project Sponsor: Dr. Miles Dyson
+- Internal Code-Name: 'Omega-9'
+- Primary Architecture: Decentralized Multi-Agent Orchestration built on top of LangGraph.
+
+## 2. Infrastructure & System Requirements
+Project Titan runs on a Kubernetes-managed cluster spanning multi-region cloud infrastructure.
+- Vector Database: FAISS for in-memory caching and Milvus for persistent vector storage.
+- Embedding Model: Google Gemini Embeddings (models/gemini-embedding-001) with 768-dimensional vector spaces.
+- Primary Reasoning LLM: Groq-accelerated open models with low-latency tool-calling capabilities.
+
+## 3. Security Guidelines & Authentication
+All interactions with Project Titan must adhere strictly to Company Security Level 4:
+- API Security: All API requests to Titan endpoints require OAuth 2.0 mutual TLS (mTLS) authentication.
+- API Key Rotation: Keys must be rotated every 30 days via the automated vault service.
+- Data Privacy: No customer PII (Personally Identifiable Information) may be logged in unencrypted persistent stores.
+
+## 4. Agent Execution Limits & Fallback Watchdogs
+To guarantee reliability and bounded autonomy across autonomous runs:
+- Default Execution Timeout: 45 seconds for standard worker agents.
+- Watchdog Policy: If an agent run exceeds 45 seconds without completing its sub-task, the watchdog agent automatically terminates the process, isolates the state, and triggers an emergency fallback alert to the on-call engineer.
+- Maximum Step Limit: Agents are bounded by a hard ceiling of 10 reasoning steps per invocation.
+
+## 5. Deployment Schedules & Emergency Protocol
+- Standard Deployments: Production releases occur every Tuesday at 03:00 UTC during the low-traffic maintenance window.
+- Emergency Rollback: If post-deployment error rates exceed 0.5% in the first 15 minutes, the automated Canary circuit breaker triggers an instant rollback to the previous stable release.
+- Incident Escalation: Page team on channel #incident-titan-sev1 immediately for any production timeout loop.
